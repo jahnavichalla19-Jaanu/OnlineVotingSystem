@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Error ' + (${status} != null ? ${status} : '') + ' - Online Voting System'">Error - Online Voting System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(rgba(0,0,0,0.68), rgba(0,0,0,0.68));
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            background: rgba(0,0,0,0.45);
+        }
+        .logo-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+        .nav-links a:hover {
+            background: #FF9933;
+        }
+        .error-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        .error-card {
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,153,51,0.45);
+            border-radius: 18px;
+            padding: 40px 32px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+        }
+        .status-code {
+            font-size: 64px;
+            font-weight: 800;
+            color: #FF9933;
+            margin: 0 0 12px;
+        }
+        .error-title {
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+        .error-msg {
+            font-size: 16px;
+            color: #e5e7eb;
+            margin: 0 0 28px;
+            line-height: 1.5;
+        }
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 28px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+        .btn-primary {
+            background: #FF9933;
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #138808;
+            color: #fff;
+        }
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-title">Online Voting System</div>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/elections}">Elections</a>
+    </div>
+</nav>
+
+<div class="error-wrap">
+    <div class="error-card">
+        <div class="status-code" th:text="${status != null ? status : 'Error'}">404</div>
+
+        <th:block th:switch="${status}">
+            <th:block th:case="403">
+                <h1 class="error-title">Access Denied</h1>
+                <p class="error-msg">You do not have permission to open this page.</p>
+            </th:block>
+            <th:block th:case="404">
+                <h1 class="error-title">Page Not Found</h1>
+                <p class="error-msg">The page you are looking for does not exist.</p>
+            </th:block>
+            <th:block th:case="*">
+                <h1 class="error-title">Something Went Wrong</h1>
+                <p class="error-msg">An unexpected error occurred. Please try again later.</p>
+            </th:block>
+        </th:block>
+
+        <div class="btn-group">
+            <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+            <a th:href="@{/login}" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

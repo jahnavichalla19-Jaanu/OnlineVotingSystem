@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Voters</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+.container{
+    width:95%;
+    max-width:none;
+    margin:40px auto;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#4a4a4a;
+    padding:15px 50px;
+}
+
+.logo-title{
+    color:white;
+    font-size:x-large;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    background:#FF9933;
+    color:white;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.alert{
+    max-width:600px;
+    margin:0 auto 20px auto;
+    padding:12px 20px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:600;
+    color:white;
+    background:#138808;
+}
+
+.search-box{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    padding:12px;
+    width:300px;
+    max-width:70%;
+    border-radius:8px;
+    border:none;
+    display:inline-block;
+    margin:0 8px 0 0;
+}
+
+.search-box button{
+    width:auto;
+    margin:0;
+    padding:12px 20px;
+    background:#138808;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.search-box a.clear-btn{
+    display:inline-block;
+    margin-left:8px;
+    padding:12px 18px;
+    background:#666;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+    border-radius:15px;
+    overflow:hidden;
+    color:#222;
+}
+
+th{
+    background:#138808;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+button.delete{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    padding:8px 18px;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button.delete:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-title"><b>Online Voting System</b></div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1>Manage Voters</h1>
+
+<div class="alert" th:if="${param.deleted}">
+    Voter deleted successfully.
+</div>
+
+<div class="search-box">
+    <form th:action="@{/admin/voters}" method="get">
+        <input
+            type="text"
+            name="registrationId"
+            placeholder="Registration ID"
+            th:value="${registrationId}">
+        <button type="submit">Search</button>
+        <a class="clear-btn" th:if="${registrationId != null && !registrationId.isEmpty()}" th:href="@{/admin/voters}">Clear</a>
+    </form>
+</div>
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Registration ID</th>
+    <th>Name</th>
+    <th>Aadhaar</th>
+    <th>Mobile</th>
+    <th>Email</th>
+    <th>Constituency</th>
+    <th>Verified</th>
+    <th>Voted</th>
+    <th>Delete</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(voters)}">
+    <td colspan="10">No voters found.</td>
+</tr>
+<tr th:each="voter : ${voters}">
+    <td th:text="${voter.voterId}"></td>
+    <td th:text="${voter.registrationId}"></td>
+    <td th:text="${voter.fullName}"></td>
+    <td th:text="${voter.aadhaarNumber}"></td>
+    <td th:text="${voter.mobile}"></td>
+    <td th:text="${voter.email}"></td>
+    <td th:text="${voter.constituency}"></td>
+    <td th:text="${voter.isVerified == 1 ? 'Yes' : 'No'}"></td>
+    <td th:text="${voter.hasVoted == 1 ? 'Yes' : 'No'}"></td>
+    <td>
+        <form th:action="@{/admin/voters/{id}/delete(id=${voter.voterId})}"
+              method="post"
+              onsubmit="return confirm('Delete this voter?');">
+            <button type="submit" class="delete">Delete</button>
+        </form>
+    </td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

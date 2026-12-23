@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Vote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, 'Segoe UI', sans-serif;
+        }
+        body {
+            background: #9c9c9c;
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #3f3f3f;
+        }
+        .logo-title {
+            color: #f2f2f2;
+            font-size: x-large;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links a,
+        .nav-links button {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            transition: .3s;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links button:hover {
+            background: #FF9933;
+        }
+        .container {
+            width: 95%;
+            max-width: 1320px;
+            margin: 35px auto;
+        }
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 12px;
+            font-size: 40px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #f2f2f2;
+            margin-bottom: 28px;
+            font-size: 18px;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .filter-link {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            background: rgba(255,255,255,.25);
+            color: white;
+            font-weight: 600;
+            transition: .3s;
+        }
+        .filter-link:hover,
+        .filter-link.active {
+            background: #0D47A1;
+        }
+        .alert {
+            max-width: 720px;
+            margin: 0 auto 25px auto;
+            padding: 16px 24px;
+            border-radius: 14px;
+            background: #ffe5e5;
+            color: #b00020;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,.2);
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,.3);
+            transition: .3s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #138808;
+        }
+        .symbol {
+            width: 80px;
+            height: 80px;
+            margin: 15px auto;
+            display: block;
+            object-fit: contain;
+        }
+        .card h2 {
+            margin-top: 15px;
+            color: #0D47A1;
+        }
+        .party {
+            color: #FF9933;
+            font-size: 22px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .election-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: #0D47A1;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .info {
+            margin-top: 10px;
+            font-size: 17px;
+            color: #333;
+        }
+        .vote-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #138808;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        .vote-btn:hover {
+            background: #FF9933;
+        }
+        .already-voted {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #777;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .empty {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.3);
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo-box">
+        <div class="logo-title">Online Voting System</div>
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/voter/dashboard}">Dashboard</a>
+        <a th:href="@{/elections}">Elections</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <h1 class="title">Cast Your Vote</h1>
+    <p class="subtitle" th:if="${selectedElection != null}" th:text="${selectedElection.electionName}">Election Name</p>
+    <p class="subtitle" th:if="${selectedElection == null}">Select your preferred candidate carefully. Each voter can vote once per election.</p>
+
+    <div class="filter-bar" th:if="${!#lists.isEmpty(elections)}">
+        <a class="filter-link"
+           th:href="@{/vote}"
+           th:classappend="${selectedElectionId == null} ? 'active' : ''">All Elections</a>
+        <a class="filter-link"
+           th:each="e : ${elections}"
+           th:href="@{/vote/{id}(id=${e.electionId})}"
+           th:classappend="${selectedElectionId != null and selectedElectionId == e.electionId} ? 'active' : ''"
+           th:text="${e.electionName}">Election</a>
+    </div>
+
+    <div th:if="${errorMessage != null}" class="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span th:text="${errorMessage}">Error message</span>
+    </div>
+    <div th:if="${errorMessage == null and errorCode == 'already_voted'}" class="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        You have already cast your vote in this election.
+    </div>
+    <div th:if="${errorMessage == null and errorCode == 'candidate_not_found'}" class="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Selected candidate was not found.
+    </div>
+
+    <div th:if="${#lists.isEmpty(candidates)}" class="empty">
+        No candidates are available for this selection.
+    </div>
+
+    <div th:unless="${#lists.isEmpty(candidates)}" class="cards">
+        <div class="card" th:each="c : ${candidates}">
+            <div class="election-tag"
+                 th:text="${electionMap.get(c.electionId) != null ? electionMap.get(c.electionId).electionName : 'Election #' + c.electionId}">
+                Election Name
+            </div>
+            <br>
+            <img class="photo"
+                 th:src="${c.photo != null and !c.photo.isEmpty()} ? @{/uploads/candidatePhotos/{img}(img=${c.photo})} : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e5e7eb%22/%3E%3Ccircle cx=%2260%22 cy=%2246%22 r=%2222%22 fill=%22%239ca3af%22/%3E%3Cpath d=%22M24 108c4-22 20-34 36-34s32 12 36 34%22 fill=%22%239ca3af%22/%3E%3C/svg%3E'"
+                 th:attr="data-fallback=${c.photo != null and !c.photo.isEmpty()} ? @{/candidatePhotos/{img}(img=${c.photo})} : null"
+                 onerror="if(this.dataset.fallback){const f=this.dataset.fallback;delete this.dataset.fallback;this.src=f;}else{this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e5e7eb%22/%3E%3Ccircle cx=%2260%22 cy=%2246%22 r=%2222%22 fill=%22%239ca3af%22/%3E%3Cpath d=%22M24 108c4-22 20-34 36-34s32 12 36 34%22 fill=%22%239ca3af%22/%3E%3C/svg%3E';}"
+                 alt="Candidate Photo">
+
+            <h2 th:text="${c.fullName}">Candidate Name</h2>
+            <p class="party" th:text="${c.partyName}">Party Name</p>
+
+            <img class="symbol"
+                 th:src="${c.partySymbol != null and !c.partySymbol.isEmpty()} ? @{/uploads/partySymbols/{img}(img=${c.partySymbol})} : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2212%22 fill=%22%23f3f4f6%22 stroke=%22%23d1d5db%22 stroke-width=%222%22/%3E%3Cpath d=%22M40 16l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z%22 fill=%22%239ca3af%22/%3E%3C/svg%3E'"
+                 th:attr="data-fallback=${c.partySymbol != null and !c.partySymbol.isEmpty()} ? @{/partySymbols/{img}(img=${c.partySymbol})} : null"
+                 onerror="if(this.dataset.fallback){const f=this.dataset.fallback;delete this.dataset.fallback;this.src=f;}else{this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2212%22 fill=%22%23f3f4f6%22 stroke=%22%23d1d5db%22 stroke-width=%222%22/%3E%3Cpath d=%22M40 16l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z%22 fill=%22%239ca3af%22/%3E%3C/svg%3E';}"
+                 alt="Party Symbol">
+
+            <div class="info">
+                <b>Qualification</b><br>
+                <span th:text="${c.qualification}">Qualification</span>
+            </div>
+
+            <div class="info">
+                <b>Constituency</b><br>
+                <span th:text="${c.constituency}">Constituency</span>
+            </div>
+
+            <div th:if="${votedElectionIds.contains(c.electionId)}" class="already-voted">
+                <i class="fa-solid fa-circle-check"></i> Already Voted
+            </div>
+
+            <form th:unless="${votedElectionIds.contains(c.electionId)}"
+                  th:action="@{/vote/cast}"
+                  method="post"
+                  onsubmit="return confirm('Confirm your vote for this candidate? You cannot change it once submitted.');">
+                <input type="hidden" name="candidateId" th:value="${c.candidateId}">
+                <input type="hidden" name="electionId" th:value="${c.electionId}">
+                <button type="submit" class="vote-btn">Vote</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

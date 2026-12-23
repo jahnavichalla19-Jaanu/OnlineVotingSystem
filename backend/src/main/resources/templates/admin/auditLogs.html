@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Audit Logs</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+.container{
+    width:95%;
+    max-width:none;
+    margin:30px auto;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:#0b3d91;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+.logo-title{
+    color:white;
+    font-size:x-large;
+}
+
+.title{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.section{
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:35px;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+.section h2{
+    color:#FF9933;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#138808;
+    color:white;
+    padding:14px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+    color:black;
+}
+
+.back{
+    display:inline-block;
+    padding:12px 25px;
+    background:#138808;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo-box">
+        <div class="logo-text">
+            <div class="logo-title"><b>Online Voting System</b></div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">Audit Logs</h1>
+
+<!-- ================= REGISTERED VOTERS ================= -->
+
+<div class="section">
+
+<h2>Registered Voters</h2>
+
+<table>
+
+<thead>
+<tr>
+    <th>Voter ID</th>
+    <th>Name</th>
+    <th>Constituency</th>
+    <th>Registered On</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(voters)}">
+    <td colspan="4">No voters recorded.</td>
+</tr>
+<tr th:each="voter : ${voters}">
+    <td th:text="${voter.voterId}"></td>
+    <td th:text="${voter.fullName}"></td>
+    <td th:text="${voter.constituency}"></td>
+    <td th:text="${voter.createdAt != null ? #temporals.format(voter.createdAt, 'yyyy-MM-dd HH:mm:ss') : '-'}"></td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ================= CANDIDATES ================= -->
+
+<div class="section">
+
+<h2>Registered Candidates</h2>
+
+<table>
+
+<thead>
+<tr>
+    <th>Candidate ID</th>
+    <th>Name</th>
+    <th>Party</th>
+    <th>Constituency</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(candidates)}">
+    <td colspan="4">No candidates recorded.</td>
+</tr>
+<tr th:each="candidate : ${candidates}">
+    <td th:text="${candidate.candidateId}"></td>
+    <td th:text="${candidate.fullName}"></td>
+    <td th:text="${candidate.partyName}"></td>
+    <td th:text="${candidate.constituency}"></td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ================= VOTES ================= -->
+
+<div class="section">
+
+<h2>Voting History</h2>
+
+<table>
+
+<thead>
+<tr>
+    <th>Vote ID</th>
+    <th>Voter ID</th>
+    <th>Candidate ID</th>
+    <th>Election ID</th>
+    <th>Vote Time</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(votes)}">
+    <td colspan="5">No votes recorded.</td>
+</tr>
+<tr th:each="vote : ${votes}">
+    <td th:text="${vote.voteId}"></td>
+    <td th:text="${vote.voterId}"></td>
+    <td th:text="${vote.candidateId}"></td>
+    <td th:text="${vote.electionId}"></td>
+    <td th:text="${vote.voteTime != null ? #temporals.format(vote.voteTime, 'yyyy-MM-dd HH:mm:ss') : '-'}"></td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<a th:href="@{/admin/dashboard}" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

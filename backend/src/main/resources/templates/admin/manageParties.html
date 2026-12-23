@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Parties</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#4a4a4a;
+    padding:15px 50px;
+}
+
+.logo-title{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    background:#FF9933;
+    color:white;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.alert{
+    max-width:600px;
+    margin:0 auto 20px auto;
+    padding:12px 20px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:600;
+    color:white;
+    background:#138808;
+}
+
+.alert-error{
+    background:#d62828;
+}
+
+.party-form-card{
+    background:rgba(255,255,255,0.95);
+    color:#222;
+    border-radius:15px;
+    padding:25px 30px;
+    margin-bottom:30px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.party-form-card h2{
+    margin-top:0;
+    margin-bottom:18px;
+    color:#138808;
+    font-size:22px;
+}
+
+.party-form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:16px;
+    align-items:end;
+}
+
+.party-form-group label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+    font-size:14px;
+    color:#333;
+}
+
+.party-form-group input{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:14px;
+    box-sizing:border-box;
+    margin:0;
+}
+
+button.add-party{
+    width:auto;
+    margin:0;
+    background:#138808;
+    color:white;
+    padding:10px 24px;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button.add-party:hover{
+    background:#FF9933;
+    transform:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    color:#222;
+}
+
+th{
+    background:#138808;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+button.delete{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    padding:8px 18px;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button.delete:hover{
+    background:#a4161a;
+    transform:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-title"><b>Online Voting System</b></div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1>Political Parties</h1>
+
+<div class="alert" th:if="${param.created}">
+    Party added successfully.
+</div>
+<div class="alert" th:if="${param.deleted}">
+    Party deleted successfully.
+</div>
+<div class="alert alert-error" th:if="${param.error}">
+    <span th:text="${error != null ? error : 'Failed to add party.'}">Failed to add party.</span>
+</div>
+
+<div class="party-form-card">
+    <h2>Add New Political Party</h2>
+    <form th:action="@{/admin/parties/new}" method="post" enctype="multipart/form-data">
+        <div class="party-form-grid">
+            <div class="party-form-group">
+                <label for="partyName">Party Name *</label>
+                <input type="text" id="partyName" name="partyName" required maxlength="150" placeholder="Enter party name">
+            </div>
+            <div class="party-form-group">
+                <label for="partyPresident">Party President</label>
+                <input type="text" id="partyPresident" name="partyPresident" maxlength="150" placeholder="Enter president name">
+            </div>
+            <div class="party-form-group">
+                <label for="headquarters">Headquarters</label>
+                <input type="text" id="headquarters" name="headquarters" maxlength="200" placeholder="Enter headquarters city">
+            </div>
+            <div class="party-form-group">
+                <label for="partySymbolFile">Party Symbol</label>
+                <input type="file" id="partySymbolFile" name="partySymbolFile" accept=".jpg,.jpeg,.png,.gif,.webp">
+            </div>
+            <div class="party-form-group">
+                <button type="submit" class="add-party">+ Add Party</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Party</th>
+    <th>Symbol</th>
+    <th>President</th>
+    <th>Headquarters</th>
+    <th>Delete</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(parties)}">
+    <td colspan="6">No political parties found.</td>
+</tr>
+<tr th:each="party : ${parties}">
+    <td th:text="${party.partyId}"></td>
+    <td th:text="${party.partyName}"></td>
+    <td>
+        <img th:if="${party.partySymbol != null && !party.partySymbol.isEmpty()}"
+             th:src="@{'/uploads/partySymbols/' + ${party.partySymbol}}"
+             th:data-fallback="@{'/partySymbols/' + ${party.partySymbol}}"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2270%22%20height%3D%2270%22%20viewBox%3D%220%200%2070%2070%22%3E%3Crect%20width%3D%2270%22%20height%3D%2270%22%20rx%3D%228%22%20fill%3D%22%23e9ecef%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2254%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%236c757d%22%20font-family%3D%22sans-serif%22%20font-size%3D%2210%22%3ENo%20Img%3C%2Ftext%3E%3C%2Fsvg%3E';}"
+             alt="Party Symbol"
+             width="70">
+        <span th:if="${party.partySymbol == null || party.partySymbol.isEmpty()}">-</span>
+    </td>
+    <td th:text="${party.partyPresident}"></td>
+    <td th:text="${party.headquarters}"></td>
+    <td>
+        <form th:action="@{/admin/parties/{id}/delete(id=${party.partyId})}"
+              method="post"
+              onsubmit="return confirm('Delete this party?')">
+            <button type="submit" class="delete">Delete</button>
+        </form>
+    </td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

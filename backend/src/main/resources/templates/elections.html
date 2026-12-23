@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, 'Segoe UI', sans-serif;
+        }
+        body {
+            background: #9c9c9c;
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #3f3f3f;
+        }
+        .logo-title {
+            color: #f2f2f2;
+            font-size: x-large;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links a,
+        .nav-links button {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            transition: .3s;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links button:hover {
+            background: #FF9933;
+        }
+        .container {
+            width: 95%;
+            max-width: 1320px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+        .heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+        .heading h1 {
+            font-size: 42px;
+            color: white;
+        }
+        .heading p {
+            font-size: 18px;
+            color: #f5f5f5;
+            margin-top: 10px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
+            transition: .4s;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card h2 {
+            color: #0D47A1;
+            margin-bottom: 20px;
+        }
+        .info {
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: #333;
+        }
+        .info b {
+            color: #0D47A1;
+        }
+        .status {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+        .active {
+            background: #138808;
+        }
+        .upcoming {
+            background: #FF9933;
+        }
+        .completed {
+            background: #d62828;
+        }
+        .voteBtn {
+            display: block;
+            margin-top: 20px;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            background: #138808;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: .3s;
+        }
+        .voteBtn:hover {
+            background: #0d6c06;
+        }
+        .resultsBtn {
+            display: block;
+            margin-top: 12px;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            background: #0D47A1;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: .3s;
+        }
+        .resultsBtn:hover {
+            background: #093377;
+        }
+        .disabled {
+            display: block;
+            margin-top: 20px;
+            padding: 14px;
+            text-align: center;
+            background: #999;
+            color: white;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .empty {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.3);
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo-box">
+        <div class="logo-title">Online Voting System</div>
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/results}">Results</a>
+        <a th:if="${loggedIn}" th:href="${session.role == 'ADMIN'} ? @{/admin/dashboard} : @{/voter/dashboard}">Dashboard</a>
+        <a th:unless="${loggedIn}" th:href="@{/login}">Login</a>
+        <form th:if="${loggedIn}" th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="heading">
+        <h1>&#128499; Election Details</h1>
+        <p>View all upcoming, active and completed elections.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(elections)}" class="empty">
+        No elections are currently available.
+    </div>
+
+    <div th:unless="${#lists.isEmpty(elections)}" class="cards">
+        <div class="card" th:each="election : ${elections}">
+            <h2>
+                <i class="fa-solid fa-landmark"></i>
+                <span th:text="${election.electionName}">Election Name</span>
+            </h2>
+
+            <div class="info">
+                <b>Election ID :</b>
+                <span th:text="${election.electionId}">1</span>
+            </div>
+            <div class="info">
+                <b>Election Type :</b>
+                <span th:text="${election.electionType}">General</span>
+            </div>
+            <div class="info">
+                <b>Constituency :</b>
+                <span th:text="${election.constituency}">Constituency</span>
+            </div>
+            <div class="info">
+                <b>Start Date :</b>
+                <span th:text="${election.startDate}">2026-01-01</span>
+            </div>
+            <div class="info">
+                <b>End Date :</b>
+                <span th:text="${election.endDate}">2026-01-02</span>
+            </div>
+
+            <th:block th:if="${election.status != null and election.status.equalsIgnoreCase('Active')}">
+                <div class="status active">ACTIVE</div>
+                <a class="voteBtn" th:href="@{/vote/{id}(id=${election.electionId})}">Cast Vote</a>
+            </th:block>
+
+            <th:block th:if="${election.status != null and election.status.equalsIgnoreCase('Upcoming')}">
+                <div class="status upcoming">UPCOMING</div>
+                <div class="disabled">Voting Not Started</div>
+            </th:block>
+
+            <th:block th:if="${election.status == null or (!election.status.equalsIgnoreCase('Active') and !election.status.equalsIgnoreCase('Upcoming'))}">
+                <div class="status completed">COMPLETED</div>
+                <div class="disabled">Voting Closed</div>
+            </th:block>
+
+            <a th:if="${election.resultsPublished != null and election.resultsPublished == 1}"
+               class="resultsBtn"
+               th:href="@{/results/{id}(id=${election.electionId})}">
+                <i class="fa-solid fa-chart-column"></i> View Results
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

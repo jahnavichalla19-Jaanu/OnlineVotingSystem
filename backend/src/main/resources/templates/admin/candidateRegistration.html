@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Registration</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+body{
+    background:#9c9c9c;
+    margin:0;
+    font-family:Poppins,sans-serif;
+}
+
+nav{
+    background:#4a4a4a;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo-title{
+    color:white;
+    font-size:x-large;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    background:#FF9933;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+.form-container{
+    width:600px;
+    max-width:95%;
+    margin:40px auto;
+    background:#a8a8a8;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:38px;
+}
+
+label{
+    display:block;
+    color:white;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-size:17px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    box-sizing:border-box;
+    background:white;
+    color:#222;
+}
+
+input[type=file]{
+    background:white;
+    cursor:pointer;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+button.submit-btn{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    background:#138808;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button.submit-btn:hover{
+    background:#FF9933;
+}
+
+.success{
+    color:#d4ffd4;
+    background:#138808;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.error{
+    color:white;
+    background:#d62828;
+    padding:12px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo-box">
+        <div class="logo-text">
+            <div class="logo-title"><b>Online Voting System</b></div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</nav>
+
+<div class="form-container">
+
+<div class="success" th:if="${param.created}">
+    &#10003; Candidate Registered Successfully
+</div>
+
+<div class="error" th:if="${param.error}">
+    <span th:text="${error != null ? error : 'Failed to register candidate.'}"></span>
+</div>
+
+<h2>Candidate Registration</h2>
+
+<form th:action="@{/admin/candidates/new}" method="post" enctype="multipart/form-data">
+
+<label>Election</label>
+<select name="electionId" required>
+    <option value="">Select Election</option>
+    <option th:each="election : ${elections}"
+            th:value="${election.electionId}"
+            th:text="${election.electionName + ' (' + election.constituency + ' - ' + election.status + ')'}">
+    </option>
+</select>
+
+<label>Candidate Name</label>
+<input type="text" name="fullName" required>
+
+<label>Gender</label>
+<select name="gender" required>
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+</select>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Party Name</label>
+<input type="text" name="partyName" required>
+
+<label>Party Symbol</label>
+<input type="file" name="partySymbolFile" accept="image/*">
+
+<label>Candidate Photograph</label>
+<input type="file" name="photo" accept="image/*">
+
+<label>Qualification</label>
+<input type="text" name="qualification">
+
+<label>Manifesto</label>
+<textarea name="manifesto"></textarea>
+
+<label>Constituency</label>
+<input type="text" name="constituency" required>
+
+<button type="submit" class="submit-btn">
+    Register Candidate
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

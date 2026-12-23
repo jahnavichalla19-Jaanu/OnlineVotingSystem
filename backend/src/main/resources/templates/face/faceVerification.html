@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
+    <title>Face Verification - Online Voting System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .camera-box {
+            max-width: 620px;
+            width: 92%;
+            margin: 40px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+
+        .media-frame {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            border: 4px solid #FF9933;
+            background: #111;
+            object-fit: cover;
+            display: block;
+        }
+
+        #preview,
+        canvas {
+            display: none;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .buttons button {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .status-banner {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-info {
+            background: rgba(255, 153, 51, 0.25);
+            border: 1px solid #FF9933;
+            color: #fff;
+        }
+
+        .status-success {
+            background: rgba(19, 136, 8, 0.35);
+            border: 1px solid #4ade80;
+            color: #fff;
+        }
+
+        .status-error {
+            background: rgba(220, 38, 38, 0.35);
+            border: 1px solid #f87171;
+            color: #fff;
+        }
+
+        .divider {
+            margin: 26px 0 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 18px;
+        }
+
+        .fallback-form label {
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .fallback-form input[type="file"] {
+            background: rgba(255, 255, 255, 0.92);
+            color: #222;
+            padding: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #FF9933;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .note-text {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/voter/dashboard}">Dashboard</a>
+    </div>
+</nav>
+
+<div class="camera-box fade"
+     id="faceVerificationApp"
+     th:attr="data-save-url=@{/face/save},data-dashboard-url=@{/voter/dashboard}">
+
+    <h2>Face Verification</h2>
+    <p>Welcome, <strong th:text="${voterName}">Voter</strong>. Please look straight into the camera to capture your photo.</p>
+
+    <div th:if="${hasFaceData}" class="status-banner status-success">
+        A face image is already on file for your account. You can recapture or upload a new photo below to update it.
+    </div>
+
+    <div th:if="${error}" class="status-banner status-error" th:text="${error}"></div>
+
+    <div id="feedback" class="status-banner" style="display: none;"></div>
+
+    <video id="video" class="media-frame" autoplay playsinline muted></video>
+    <img id="preview" class="media-frame" alt="Captured face preview"/>
+    <canvas id="canvas"></canvas>
+
+    <div class="buttons">
+        <button type="button" onclick="startCamera()">Start Camera</button>
+        <button type="button" onclick="captureFace()">Capture Face</button>
+        <button type="button" id="saveBtn" onclick="saveFace()" disabled>Save &amp; Verify</button>
+    </div>
+
+    <div class="divider">
+        <p style="font-size: 14px; margin-bottom: 10px;">No webcam available? Upload a clear photo instead:</p>
+        <form class="fallback-form" th:action="@{/face/save}" method="post" enctype="multipart/form-data">
+            <label for="faceFile">Choose an image file (JPG/PNG, max 5 MB)</label>
+            <input type="file" id="faceFile" name="file" accept="image/*" required>
+            <button type="submit">Upload &amp; Verify</button>
+        </form>
+    </div>
+
+    <a class="back-link" th:href="@{/voter/dashboard}">&larr; Back to Voter Dashboard</a>
+
+    <p class="note-text">
+        Your captured image is stored securely with your voter record to mark your account as verified.
+    </p>
+</div>
+
+<script>
+    const app = document.getElementById("faceVerificationApp");
+    const saveUrl = app.getAttribute("data-save-url");
+    const dashboardUrl = app.getAttribute("data-dashboard-url");
+    const video = document.getElementById("video");
+    const preview = document.getElementById("preview");
+    const canvas = document.getElementById("canvas");
+    const saveBtn = document.getElementById("saveBtn");
+    const feedback = document.getElementById("feedback");
+
+    let activeStream = null;
+    let capturedImage = null;
+
+    function showFeedback(message, type) {
+        feedback.textContent = message;
+        feedback.className = "status-banner status-" + type;
+        feedback.style.display = "block";
+    }
+
+    function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showFeedback("Camera API is not supported in this browser. Please use the file upload option below.", "error");
+            return;
+        }
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(function (stream) {
+                activeStream = stream;
+                video.srcObject = stream;
+                video.style.display = "block";
+                preview.style.display = "none";
+                showFeedback("Camera started. Look straight ahead and click Capture Face.", "info");
+            })
+            .catch(function () {
+                showFeedback("Camera permission denied or no camera detected. You can upload a photo below instead.", "error");
+            });
+    }
+
+    function captureFace() {
+        if (!video.srcObject || video.videoWidth === 0 || video.videoHeight === 0) {
+            showFeedback("Please start the camera first before capturing.", "error");
+            return;
+        }
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        capturedImage = canvas.toDataURL("image/jpeg", 0.9);
+        preview.src = capturedImage;
+        preview.style.display = "block";
+        video.style.display = "none";
+        saveBtn.disabled = false;
+
+        showFeedback("Face captured. Click Save & Verify to submit.", "success");
+    }
+
+    function saveFace() {
+        if (!capturedImage) {
+            showFeedback("No face image captured yet.", "error");
+            return;
+        }
+
+        const csrfTokenMeta = document.querySelector('meta[name="_csrf"]');
+        const csrfHeaderMeta = document.querySelector('meta[name="_csrf_header"]');
+        const headers = {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        };
+        if (csrfTokenMeta && csrfHeaderMeta) {
+            headers[csrfHeaderMeta.getAttribute("content")] = csrfTokenMeta.getAttribute("content");
+        }
+
+        saveBtn.disabled = true;
+        showFeedback("Saving face image...", "info");
+
+        fetch(saveUrl, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({ image: capturedImage })
+        })
+            .then(function (response) {
+                return response.json().then(function (data) {
+                    return { ok: response.ok, data: data };
+                });
+            })
+            .then(function (res) {
+                if (res.ok && res.data.status === "ok") {
+                    if (activeStream) {
+                        activeStream.getTracks().forEach(function (track) { track.stop(); });
+                    }
+                    showFeedback(res.data.message || "Face saved successfully! Redirecting...", "success");
+                    setTimeout(function () {
+                        window.location.href = dashboardUrl + "?faceSaved=true";
+                    }, 900);
+                } else {
+                    saveBtn.disabled = false;
+                    showFeedback((res.data && res.data.message) || "Failed to save face image.", "error");
+                }
+            })
+            .catch(function () {
+                saveBtn.disabled = false;
+                showFeedback("Network error while saving face image. Please try again.", "error");
+            });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Successful</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Poppins, sans-serif;
+        }
+        body {
+            background: #8f8f8f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255,255,255,.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,.3);
+        }
+        .icon {
+            font-size: 68px;
+            color: #138808;
+            margin-bottom: 15px;
+        }
+        h1 {
+            color: #138808;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+        p {
+            color: white;
+            font-size: 20px;
+            line-height: 32px;
+            margin-bottom: 12px;
+        }
+        .detail-box {
+            background: rgba(255,255,255,.18);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin: 18px 0;
+            color: #fff;
+            font-size: 17px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 16px;
+            background: #138808;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: .3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #0d6e06;
+        }
+        .btn-secondary {
+            background: #0D47A1;
+        }
+        .btn-secondary:hover {
+            background: #093377;
+        }
+        .btn-logout {
+            background: #d62828;
+        }
+        .btn-logout:hover {
+            background: #a00000;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="icon">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h1>Vote Cast Successfully</h1>
+    <p>Your vote has been securely recorded.</p>
+
+    <div class="detail-box" th:if="${candidateName != null or electionName != null}">
+        <div th:if="${electionName != null}">
+            <strong>Election:</strong> <span th:text="${electionName}">Election</span>
+        </div>
+        <div th:if="${candidateName != null}">
+            <strong>Candidate:</strong> <span th:text="${candidateName}">Candidate</span>
+        </div>
+    </div>
+
+    <p>Thank you for participating in the election.</p>
+    <p>You cannot vote again in this election.</p>
+
+    <a th:href="@{/voter/dashboard}" class="btn">Back to Dashboard</a>
+    <a th:href="@{/voter/history}" class="btn btn-secondary">View Voting History</a>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn btn-logout">Logout</button>
+    </form>
+</div>
+</body>
+</html>

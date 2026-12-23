@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Elections</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#4a4a4a;
+    padding:15px 50px;
+}
+
+.logo-title{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    background:#FF9933;
+    color:white;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.alert{
+    max-width:600px;
+    margin:0 auto 20px auto;
+    padding:12px 20px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:600;
+    color:white;
+}
+
+.alert-success{
+    background:#138808;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    color:#222;
+}
+
+th{
+    background:#138808;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+button.delete{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    padding:8px 18px;
+    border:none;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button.delete:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+.top-actions{
+    text-align:right;
+    margin-bottom:15px;
+}
+
+.create-link{
+    display:inline-block;
+    padding:10px 22px;
+    background:#FF9933;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+.create-link:hover{
+    background:#138808;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        <div class="logo-title">
+            <b>Online Voting System</b>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/elections/new}">Create Election</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</nav>
+
+<div class="container">
+
+<h1>Manage Elections</h1>
+
+<div class="alert alert-success" th:if="${param.created}">
+    Election created successfully.
+</div>
+<div class="alert alert-success" th:if="${param.deleted}">
+    Election deleted successfully.
+</div>
+
+<div class="top-actions">
+    <a class="create-link" th:href="@{/admin/elections/new}">+ Create Election</a>
+</div>
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Election Name</th>
+    <th>Type</th>
+    <th>Constituency</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+    <th>Status</th>
+    <th>Published</th>
+    <th>Delete</th>
+</tr>
+</thead>
+
+<tbody>
+<tr th:if="${#lists.isEmpty(elections)}">
+    <td colspan="9">No elections found.</td>
+</tr>
+<tr th:each="election : ${elections}">
+    <td th:text="${election.electionId}"></td>
+    <td th:text="${election.electionName}"></td>
+    <td th:text="${election.electionType}"></td>
+    <td th:text="${election.constituency}"></td>
+    <td th:text="${election.startDate}"></td>
+    <td th:text="${election.endDate}"></td>
+    <td th:text="${election.status}"></td>
+    <td th:text="${election.resultsPublished == 1 ? 'Yes' : 'No'}"></td>
+    <td>
+        <form th:action="@{/admin/elections/{id}/delete(id=${election.electionId})}"
+              method="post"
+              onsubmit="return confirm('Delete this election?')">
+            <button type="submit" class="delete">Delete</button>
+        </form>
+    </td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>
