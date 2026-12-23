@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Election</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<style>
+
+.form-container{
+    width:600px;
+    max-width:95%;
+    margin:50px auto;
+    background:rgba(255,255,255,.15);
+    padding:35px;
+    border-radius:20px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.form-container h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:white;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button.submit-btn{
+    width:100%;
+    padding:15px;
+    background:#138808;
+    color:white;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button.submit-btn:hover{
+    background:#0d6b05;
+}
+
+.nav-logout{
+    display:inline;
+}
+
+.nav-logout button{
+    width:auto;
+    margin:0;
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.nav-logout button:hover{
+    background:#a4161a;
+    transform:none;
+}
+
+</style>
+
+</head>
+
+<body>
+<nav>
+
+    <div class="logo-box">
+        <div class="logo-text">
+            <div class="logo-title" style="font-size:x-large;"><b>Online Voting System</b></div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/elections}">Manage Elections</a>
+        <form th:action="@{/logout}" method="post" class="nav-logout">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+</nav>
+
+<div class="form-container">
+
+<h1>Create Election</h1>
+
+<form th:action="@{/admin/elections/new}" method="post">
+
+<input
+type="text"
+name="electionName"
+placeholder="Election Name"
+required>
+
+<select name="electionType" required>
+    <option value="General Election">General Election</option>
+    <option value="Assembly Election">Assembly Election</option>
+    <option value="Panchayat Election">Panchayat Election</option>
+    <option value="Municipal Election">Municipal Election</option>
+</select>
+
+<input
+type="text"
+name="constituency"
+placeholder="Constituency"
+required>
+
+<label style="color:white;">Start Date</label>
+
+<input
+type="date"
+name="startDate"
+required>
+
+<label style="color:white;">End Date</label>
+
+<input
+type="date"
+name="endDate"
+required>
+
+<select name="status" required>
+    <option value="Upcoming">Upcoming</option>
+    <option value="Active">Active</option>
+    <option value="Completed">Completed</option>
+</select>
+
+<button type="submit" class="submit-btn">
+    Create Election
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

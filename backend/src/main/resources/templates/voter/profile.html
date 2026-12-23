@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,'Segoe UI',sans-serif;
+}
+
+body{
+    background:#9c9c9c;
+    min-height:100vh;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:#3f3f3f;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo-title{
+    color:#f2f2f2;
+    font-size:x-large;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.nav-links a,
+.nav-logout-btn{
+    color:white;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:30px;
+    transition:.3s;
+    font-size:15px;
+    font-weight:600;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+}
+
+.nav-links a:hover{
+    background:#FF9933;
+}
+
+.nav-logout-btn{
+    background:#d62828;
+}
+
+.nav-logout-btn:hover{
+    background:#b71c1c;
+}
+
+.container{
+    max-width:700px;
+    width:92%;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    display:block;
+    margin:0 auto;
+    border:5px solid #138808;
+    object-fit:cover;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    background:#e9ecef;
+}
+
+h1{
+    text-align:center;
+    margin:20px 0;
+    color:#0D47A1;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #ddd;
+    font-size:17px;
+    color:#222;
+}
+
+td:first-child{
+    font-weight:bold;
+    color:#0D47A1;
+    width:40%;
+}
+
+.statusYes{
+    color:#138808;
+    font-weight:bold;
+}
+
+.statusNo{
+    color:#d62828;
+    font-weight:bold;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.action-btn{
+    flex:1;
+    min-width:160px;
+    text-align:center;
+    padding:14px 18px;
+    background:#138808;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.action-btn:hover{
+    background:#FF9933;
+}
+
+.action-btn.secondary{
+    background:#0D47A1;
+}
+
+.action-btn.secondary:hover{
+    background:#FF9933;
+}
+
+footer{
+    margin-top:40px;
+    padding:18px;
+    text-align:center;
+    background:#3f3f3f;
+    color:#f2f2f2;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo-box">
+        <div class="logo-text">
+            <div class="logo-title"><b>Online Voting System</b></div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/voter/dashboard}">Dashboard</a>
+        <a th:href="@{/face}">Face Verification</a>
+        <a th:href="@{/vote}">Cast Vote</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;margin:0;">
+            <button type="submit" class="nav-logout-btn">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <img th:src="${photoUrl != null ? photoUrl : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e0e0e0%22/%3E%3Ccircle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%239e9e9e%22/%3E%3Cpath d=%22M20 110c0-22 18-36 40-36s40 14 40 36%22 fill=%22%239e9e9e%22/%3E%3C/svg%3E'}"
+             alt="Voter Photograph"
+             class="profile-img"
+             onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 fill=%22%23e0e0e0%22/%3E%3Ccircle cx=%2260%22 cy=%2245%22 r=%2222%22 fill=%22%239e9e9e%22/%3E%3Cpath d=%22M20 110c0-22 18-36 40-36s40 14 40 36%22 fill=%22%239e9e9e%22/%3E%3C/svg%3E';">
+
+        <h1>My Profile</h1>
+
+        <table>
+            <tr>
+                <td>Registration ID</td>
+                <td th:text="${voter.registrationId}">REG001</td>
+            </tr>
+            <tr>
+                <td>Full Name</td>
+                <td th:text="${voter.fullName}">Full Name</td>
+            </tr>
+            <tr>
+                <td>Aadhaar Number</td>
+                <td th:text="${voter.aadhaarNumber}">000000000000</td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td th:text="${voter.gender != null ? voter.gender : 'N/A'}">Gender</td>
+            </tr>
+            <tr>
+                <td>Date of Birth</td>
+                <td th:text="${voter.dob != null ? voter.dob : 'N/A'}">DOB</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td th:text="${voter.email != null ? voter.email : 'N/A'}">Email</td>
+            </tr>
+            <tr>
+                <td>Mobile</td>
+                <td th:text="${voter.mobile != null ? voter.mobile : 'N/A'}">Mobile</td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td th:text="${voter.address != null ? voter.address : 'N/A'}">Address</td>
+            </tr>
+            <tr>
+                <td>Constituency</td>
+                <td th:text="${voter.constituency != null ? voter.constituency : 'N/A'}">Constituency</td>
+            </tr>
+            <tr>
+                <td>Email Verified</td>
+                <td>
+                    <span th:if="${voter.isVerified == 1}" class="statusYes">Verified</span>
+                    <span th:unless="${voter.isVerified == 1}" class="statusNo">Not Verified</span>
+                </td>
+            </tr>
+            <tr>
+                <td>Voting Status</td>
+                <td>
+                    <span th:if="${voter.hasVoted == 1}" class="statusYes">Already Voted</span>
+                    <span th:unless="${voter.hasVoted == 1}" class="statusNo">Not Yet Voted</span>
+                </td>
+            </tr>
+        </table>
+
+        <div class="actions">
+            <a th:href="@{/voter/dashboard}" class="action-btn">Back to Dashboard</a>
+            <a th:href="@{/face}" class="action-btn secondary">Face Verification</a>
+            <a th:href="@{/vote}" class="action-btn secondary">Cast Vote</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+© 2026 Election Commission of India | Online Voting System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" th:href="@{/css/style.css}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.dashboard{
+    padding:40px;
+}
+
+.welcome{
+    text-align:center;
+    margin-bottom:30px;
+    color:white;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:#3f3f3f;
+}
+
+.logo-title{
+    font-size:x-large;
+    font-weight:bold;
+    color:white;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:30px;
+    transition:.3s;
+    font-weight:600;
+}
+
+.nav-links a:hover{
+    background:#FF9933;
+    color:white;
+}
+
+.stats-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:0 auto 40px auto;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+
+.stat-card .stat-value{
+    font-size:32px;
+    font-weight:700;
+    color:#FF9933;
+}
+
+.stat-card .stat-label{
+    font-size:14px;
+    color:#f2f2f2;
+    margin-top:4px;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    transition:.4s;
+    box-shadow:0 8px 25px rgba(0,0,0,.35);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:55px;
+    margin-bottom:20px;
+    color:#FF9933;
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:white;
+}
+
+.card p{
+    color:#f2f2f2;
+    margin-bottom:20px;
+}
+
+.card a,
+.card button.logout-btn{
+    display:inline-block;
+    width:auto;
+    margin-top:0;
+    padding:12px 28px;
+    background:#138808;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.card a:hover{
+    background:#FF9933;
+}
+
+.logout-btn{
+    background:#d62828 !important;
+}
+
+.logout-btn:hover{
+    background:#a4161a !important;
+}
+
+.logout-form{
+    display:inline;
+}
+
+</style>
+
+</head>
+
+<body>
+<nav>
+
+    <div class="logo-box">
+        <div class="logo-text">
+            <div class="logo-title"><b>Online Voting System</b></div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/parties}">Parties</a>
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+<div class="welcome">
+    <h1>&#x1F468;&#x200D;&#x1F4BC; Administrator Dashboard</h1>
+    <p>Election Commission of India Control Panel</p>
+</div>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <div class="stat-value" th:text="${voterCount}">0</div>
+        <div class="stat-label">Registered Voters</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" th:text="${electionCount}">0</div>
+        <div class="stat-label">Elections</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" th:text="${candidateCount}">0</div>
+        <div class="stat-label">Candidates</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" th:text="${partyCount}">0</div>
+        <div class="stat-label">Parties</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" th:text="${voteCount}">0</div>
+        <div class="stat-label">Votes Cast</div>
+    </div>
+</div>
+
+<div class="card-container">
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-plus"></i>
+        <h2>Create Election</h2>
+        <p>Create new elections.</p>
+        <a th:href="@{/admin/elections/new}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-xmark"></i>
+        <h2>Manage Elections</h2>
+        <p>View or delete elections.</p>
+        <a th:href="@{/admin/elections}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-users"></i>
+        <h2>Manage Voters</h2>
+        <p>View and remove voters.</p>
+        <a th:href="@{/admin/voters}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-flag"></i>
+        <h2>Manage Parties</h2>
+        <p>View and remove political parties.</p>
+        <a th:href="@{/admin/parties}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-user-plus"></i>
+        <h2>Add Candidate</h2>
+        <p>Register election candidates.</p>
+        <a th:href="@{/admin/candidates/new}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-user-gear"></i>
+        <h2>Manage Candidates</h2>
+        <p>View or delete registered candidates.</p>
+        <a th:href="@{/admin/candidates}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-bullhorn"></i>
+        <h2>Publish Results</h2>
+        <p>Publish election results after voting has been completed.</p>
+        <a th:href="@{/admin/results}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-file-shield"></i>
+        <h2>Audit Logs</h2>
+        <p>Track all activities.</p>
+        <a th:href="@{/admin/audit-logs}">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <h2>Logout</h2>
+        <p>Exit securely.</p>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

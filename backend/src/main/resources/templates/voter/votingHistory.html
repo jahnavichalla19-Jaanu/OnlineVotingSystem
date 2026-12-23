@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Poppins, 'Segoe UI', sans-serif;
+        }
+        body {
+            background: #9c9c9c;
+            min-height: 100vh;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #3f3f3f;
+        }
+        .logo-title {
+            color: #f2f2f2;
+            font-size: x-large;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links a,
+        .nav-links button {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            padding: 10px 22px;
+            border-radius: 30px;
+            transition: .3s;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links button:hover {
+            background: #FF9933;
+        }
+        .container {
+            width: 92%;
+            max-width: 1280px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.3);
+            overflow-x: auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0D47A1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #138808;
+            color: white;
+            padding: 15px;
+        }
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        tr:hover {
+            background: #f5f5f5;
+        }
+        .status {
+            background: #138808;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo-box">
+        <div class="logo-title">Online Voting System</div>
+    </div>
+    <div class="nav-links">
+        <a th:href="@{/voter/dashboard}">Dashboard</a>
+        <a th:href="@{/elections}">Elections</a>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Voting History</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Election</th>
+            <th>Candidate</th>
+            <th>Party</th>
+            <th>Constituency</th>
+            <th>Your Address</th>
+            <th>Date &amp; Time</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${history}">
+            <td th:text="${item.electionName}">Election Name</td>
+            <td th:text="${item.candidateName}">Candidate Name</td>
+            <td th:text="${item.partyName}">Party Name</td>
+            <td th:text="${item.constituency}">Constituency</td>
+            <td th:text="${item.voterAddress}">Address</td>
+            <td th:text="${item.voteTime != null ? #temporals.format(item.voteTime, 'yyyy-MM-dd HH:mm:ss') : '-'}">2026-01-01 12:00:00</td>
+            <td><span class="status">Vote Cast Successfully</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(history)}">
+            <td colspan="7">
+                <h3>No Voting History Found</h3>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
