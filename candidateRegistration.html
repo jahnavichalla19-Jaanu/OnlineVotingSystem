@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candidate Registration</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body{
+    background:#9c9c9c;
+    margin:0;
+    font-family:Poppins,sans-serif;
+}
+
+nav{
+    background:#4a4a4a;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#FF9933;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.form-container{
+    width:600px;
+    margin:40px auto;
+    background:#a8a8a8;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+}
+
+h2{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:38px;
+}
+
+label{
+    display:block;
+    color:white;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-size:17px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+input[type=file]{
+    background:white;
+    cursor:pointer;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    background:#138808;
+    color:white;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#FF9933;
+}
+
+.success{
+    color:lime;
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo-box">
+
+        <div class="logo-text">
+            <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+         <a href="adminDashboard.html">Dashboard</a>
+        <a href="registration.html">Registration</a>
+    </div>
+
+</nav>
+<div class="form-container">
+
+<script>
+if(window.location.search.includes("success=1")){
+    document.write("<div class='success'>✓ Candidate Registered Successfully</div>");
+}
+</script>
+
+<h2>Candidate Registration</h2>
+
+<form action="candidateRegistration.jsp" method="post">
+
+<label>Election ID</label>
+<input type="number" name="election_id" required>
+
+<label>Candidate Name</label>
+<input type="text" name="full_name" required>
+
+<label>Gender</label>
+
+<select name="gender" required>
+
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+
+</select>
+
+<label>Date of Birth</label>
+<input type="date" name="dob" required>
+
+<label>Party Name</label>
+<input type="text" name="party_name" required>
+
+<label>Party Symbol</label>
+
+<input
+type="file"
+id="partyFile"
+accept="image/*"
+onchange="getPartyName()">
+
+<input
+type="hidden"
+name="party_symbol"
+id="party_symbol">
+
+<label>Candidate Photograph</label>
+
+<input
+type="file"
+id="photoFile"
+accept="image/*"
+onchange="getPhotoName()">
+
+<input
+type="hidden"
+name="photo"
+id="photo">
+
+<label>Qualification</label>
+<input type="text" name="qualification">
+
+<label>Manifesto</label>
+<textarea name="manifesto"></textarea>
+
+<label>Constituency</label>
+<input type="text" name="constituency" required>
+
+<button type="submit">
+Register Candidate
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+function getPhotoName(){
+
+    var file=document.getElementById("photoFile").files[0];
+
+    if(file){
+
+        document.getElementById("photo").value=file.name;
+
+    }
+
+}
+
+function getPartyName(){
+
+    var file=document.getElementById("partyFile").files[0];
+
+    if(file){
+
+        document.getElementById("party_symbol").value=file.name;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

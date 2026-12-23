@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Voter Registration</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+<nav>
+
+    <div class="logo-box">
+
+        <div class="logo-text">
+                        <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+         <a href="login.html">Login</a>
+    </div>
+
+</nav>
+
+<div class="form-container fade">
+
+<h2>Voter Registration</h2>
+
+<form action="registration.jsp" method="post">
+
+<label>Government Registration ID</label>
+<input type="text"
+name="registration_id"
+placeholder="Government Registration ID"
+required>
+
+<label>Aadhaar Number</label>
+<input type="text"
+name="aadhaar_number"
+maxlength="12"
+placeholder="Enter Aadhaar Number"
+required>
+
+<label>Full Name</label>
+<input type="text"
+name="full_name"
+placeholder="Enter Full Name"
+required>
+
+<label>Gender</label>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+<option value="Other">Other</option>
+</select>
+
+<label>Date of Birth</label>
+<input type="date"
+name="dob"
+required>
+
+<label>Mobile Number</label>
+<input type="text"
+name="mobile"
+maxlength="10"
+placeholder="Enter Mobile Number"
+required>
+
+<label>Email</label>
+<input type="email"
+name="email"
+placeholder="Enter Email">
+
+<label>Address</label>
+<textarea
+name="address"
+placeholder="Enter Address"></textarea>
+
+<label>Constituency</label>
+<input type="text"
+name="constituency"
+placeholder="Enter Constituency">
+
+<label>Voter Photograph</label>
+
+<input
+type="file"
+id="photoFile"
+accept="image/*"
+onchange="getPhotoName()">
+
+<input
+type="hidden"
+name="photo"
+id="photo">
+
+
+<label>Password</label>
+<input type="password"
+name="password"
+placeholder="Create Password"
+required>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<footer>
+
+© 2026 Election Commission of India | Online Voting System
+
+</footer>
+<script>
+
+function getPhotoName(){
+
+    var file=document.getElementById("photoFile").files[0];
+
+    if(file){
+
+        document.getElementById("photo").value=file.name;
+
+    }
+
+}
+
+</script>
+</body>
+</html>

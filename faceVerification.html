@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Face Verification</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.camera-box{
+
+width:600px;
+margin:40px auto;
+padding:30px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+video{
+
+width:100%;
+height:350px;
+border-radius:15px;
+border:4px solid #FF9933;
+background:black;
+
+}
+
+canvas{
+
+display:none;
+
+}
+
+.buttons{
+
+display:flex;
+gap:20px;
+margin-top:20px;
+
+}
+
+.buttons button{
+
+flex:1;
+
+}
+
+</style>
+
+</head>
+
+<nav>
+
+ <div class="logo">
+
+            <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Back</a>
+    </div>
+
+</nav>
+
+<div class="camera-box fade">
+
+<h2>Face Verification</h2>
+
+<p>Please look straight into the camera.</p>
+
+<br>
+
+<video id="video" autoplay></video>
+
+<canvas id="canvas"></canvas>
+
+<div class="buttons">
+
+<button onclick="startCamera()">
+
+📷 Start Camera
+
+</button>
+
+<button onclick="captureFace()">
+
+✅ Verify Face
+
+</button>
+
+</div>
+
+<form action="saveFace.jsp" method="post">
+
+    <input type="hidden"
+           id="faceData"
+           name="faceData">
+
+    <br>
+
+    <button type="submit">
+
+        Continue
+
+    </button>
+
+</form>
+
+</div>
+
+<script>
+
+const video=document.getElementById("video");
+
+function startCamera(){
+
+navigator.mediaDevices.getUserMedia({video:true})
+
+.then(function(stream){
+
+video.srcObject=stream;
+
+})
+
+.catch(function(){
+
+alert("Camera Permission Denied");
+
+});
+
+}
+
+function captureFace(){
+
+    const canvas = document.getElementById("canvas");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+    const imageData = canvas.toDataURL("image/jpeg");
+
+    document.getElementById("faceData").value=imageData;
+
+    alert("Face Captured Successfully");
+
+}
+</script>
+
+</body>
+</html>

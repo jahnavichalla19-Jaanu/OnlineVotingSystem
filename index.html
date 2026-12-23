@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Online Voting System</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55));
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+
+min-height:100vh;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:rgba(0,0,0,0.45);
+}
+
+.logo{
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#fff;
+
+}
+
+.logo span{
+
+color:#FF9933;
+
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+
+text-decoration:none;
+
+color:rgb(255, 248, 248);
+
+padding:10px 22px;
+
+border-radius:30px;
+
+transition:.4s;
+
+font-weight:600;
+
+}
+
+.nav-links a:hover{
+
+background:white;
+
+color:#141313;
+
+}
+
+/* Hero */
+
+.hero{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:80px;
+
+flex-wrap:wrap;
+
+}
+
+/* Left */
+
+.left{
+
+width:55%;
+
+}
+
+.left h1{
+
+font-size:58px;
+
+line-height:75px;
+
+}
+
+.left h1 span{
+
+color:#FF9933;
+
+}
+
+.left p{
+
+margin-top:20px;
+
+font-size:20px;
+
+line-height:35px;
+
+color:#eee;
+
+}
+
+/* Right */
+
+.right{
+
+width:370px;
+
+}
+
+/* Glass Card */
+
+.card{
+
+background:rgba(255,255,255,.12);
+
+border-radius:25px;
+
+padding:35px;
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 10px 35px rgba(0,0,0,.35);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card h2{
+
+text-align:center;
+
+margin-bottom:25px;
+
+}
+
+/* Buttons */
+
+.btn{
+
+display:block;
+
+text-align:center;
+
+margin:15px 0;
+
+padding:15px;
+
+border-radius:40px;
+
+text-decoration:none;
+
+font-size:18px;
+
+font-weight:bold;
+
+transition:.4s;
+
+}
+
+.admin{
+
+background:#ff9933;
+
+color:white;
+
+}
+
+.voter{
+
+background:#138808;
+
+color:white;
+
+}
+
+.register{
+
+background:#ffffff;
+
+color:#000;
+
+}
+
+.btn:hover{
+
+transform:scale(1.05);
+
+}
+
+/* Features */
+
+.features{
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+padding:70px;
+
+flex-wrap:wrap;
+
+}
+
+.feature{
+
+width:270px;
+
+background:rgba(255,255,255,.10);
+
+padding:30px;
+
+text-align:center;
+
+border-radius:20px;
+
+backdrop-filter:blur(12px);
+
+transition:.4s;
+
+}
+
+.feature:hover{
+
+transform:translateY(-10px);
+
+}
+
+.feature i{
+
+font-size:45px;
+
+margin-bottom:20px;
+
+color:#FF9933;
+
+}
+
+.feature h3{
+
+margin-bottom:15px;
+
+}
+
+/* Stats */
+
+.stats{
+
+display:flex;
+
+justify-content:center;
+
+gap:40px;
+
+padding:40px;
+
+flex-wrap:wrap;
+
+}
+
+.stat{
+
+width:220px;
+
+padding:30px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.15);
+
+text-align:center;
+
+backdrop-filter:blur(10px);
+
+}
+
+.stat h1{
+
+font-size:45px;
+
+color:#FF9933;
+
+}
+
+footer{
+
+margin-top:50px;
+
+padding:20px;
+
+text-align:center;
+
+background:rgba(0,0,0,.45);
+
+}
+
+@media(max-width:900px){
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.left{
+
+width:100%;
+
+}
+
+.right{
+
+width:100%;
+
+margin-top:40px;
+
+}
+
+}
+
+.card{
+    width:400px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo-box">
+
+    
+
+        <div class="logo-text">
+            <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="login.html">Login</a>
+        <a href="registration.html">Registration</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>
+
+India's <span>Secure</span><br>
+
+Online Voting Platform
+
+</h1>
+
+<p>
+
+A secure digital election system developed with advanced authentication,
+government-issued Registration ID verification, Face Recognition, and
+Aadhaar verification to ensure fair, transparent, and one-time voting.
+
+</p>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<h2>Quick Access</h2>
+
+<a href="login.html" class="btn admin">
+
+<i class="fa-solid fa-user-shield"></i>
+
+Admin Login
+
+</a>
+
+<a href="login.html" class="btn voter">
+
+<i class="fa-solid fa-check-to-slot"></i>
+
+Voter Login
+
+</a>
+
+<a href="registration.html" class="btn register">
+    <i class="fa-solid fa-user-plus"></i>
+    Registration
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<div class="feature">
+
+<i class="fa-solid fa-face-smile"></i>
+
+<h3>Face Recognition</h3>
+
+<p>
+
+AI-powered facial verification before login and voting.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-id-card"></i>
+
+<h3>Aadhaar Verification</h3>
+
+<p>
+
+Identity verification to prevent duplicate voters.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-lock"></i>
+
+<h3>Secure Encryption</h3>
+
+<p>
+
+Votes are stored securely using encrypted database transactions.
+
+</p>
+
+</div>
+
+<div class="feature">
+
+<i class="fa-solid fa-check-double"></i>
+
+<h3>One Vote Policy</h3>
+
+<p>
+
+Each voter can cast only one vote in each election.
+
+</p>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat">
+
+<h1>100%</h1>
+
+<p>Secure Voting</p>
+
+</div>
+
+<div class="stat">
+
+<h1>24×7</h1>
+
+<p>Election Availability</p>
+
+</div>
+
+<div class="stat">
+
+<h1>AI</h1>
+
+<p>Face Recognition</p>
+
+</div>
+
+<div class="stat">
+
+<h1>1 Vote</h1>
+
+<p>Per Registered Voter</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Election Commission Secure Online Voting System
+
+</footer>
+
+</body>
+
+</html>

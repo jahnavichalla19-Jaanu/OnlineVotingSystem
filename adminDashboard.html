@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+.dashboard{
+
+padding:40px;
+
+}
+
+.welcome{
+
+text-align:center;
+margin-bottom:40px;
+color:white;
+
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:#3f3f3f;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:white;
+}
+
+.logo span{
+    color:#FF9933;
+}
+.nav-btn{
+    background:#FF9933;
+    color:white !important;
+    padding:10px 22px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#138808;
+    color:white !important;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    padding:10px 22px;
+    border-radius:30px;
+    transition:.4s;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    background:#FF9933;
+    color:#fff;
+}
+.card-container{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:30px;
+text-align:center;
+transition:.4s;
+box-shadow:0 8px 25px rgba(0,0,0,.35);
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:55px;
+margin-bottom:20px;
+color:#FF9933;
+
+}
+
+.card h2{
+
+margin-bottom:15px;
+color:white;
+
+}
+
+.card p{
+
+color:#f2f2f2;
+margin-bottom:20px;
+
+}
+
+.card a{
+
+display:inline-block;
+padding:12px 28px;
+background:#138808;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+
+}
+
+.logout{
+
+background:#d62828 !important;
+
+}
+
+</style>
+
+</head>
+
+<body>
+<nav>
+
+    <div class="logo-box">
+
+        <div class="logo-text">
+            <div class="logo-title" style="font-size: x-large;"><b>Online Voting System</b></div>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="registration.html">Registration</a>
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+<div class="welcome">
+
+<h1>👨‍💼 Administrator Dashboard</h1>
+
+<p>Election Commission of India Control Panel</p>
+
+</div>
+<div class="card-container">
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-plus"></i>
+        <h2>Create Election</h2>
+        <p>Create new elections.</p>
+        <a href="createElection.html">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-calendar-xmark"></i>
+        <h2>Manage Elections</h2>
+        <p>Edit or delete elections.</p>
+        <a href="manageElection.jsp">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-users"></i>
+        <h2>Manage Voters</h2>
+        <p>View and remove voters.</p>
+        <a href="manageVoters.jsp">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-user-plus"></i>
+        <h2>Add Candidate</h2>
+        <p>Register election candidates.</p>
+        <a href="candidateRegistration.html">Open</a>
+    </div>
+
+    
+    <div class="card">
+
+    <i class="fa-solid fa-bullhorn"></i>
+
+    <h2>Publish Results</h2>
+
+    <p>
+        Publish election results after voting has been completed.
+    </p>
+
+    <a href="publishResults.jsp">Open</a>
+
+    </div>
+    
+    <div class="card">
+        <i class="fa-solid fa-file-shield"></i>
+        <h2>Audit Logs</h2>
+        <p>Track all activities.</p>
+        <a href="auditLogs.jsp">Open</a>
+    </div>
+
+    <div class="card">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <h2>Logout</h2>
+        <p>Exit securely.</p>
+        <a href="index.html" class="logout">Logout</a>
+    </div>
+
+</div>
